@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block title %}MediAI Diagnosis Results{% endblock %}
+{% block extra_css %}
+<style>
+        body { 
+            background: linear-gradient(to bottom, #f8f9fa 0%, #e9ecef 100%);
+            font-family: system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+        }
+        .card { 
+            border: none; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08); 
+            border-radius: 16px;
+            margin-bottom: 2rem;
+        }
+        .card-header { 
+            background: linear-gradient(135deg, #0d6efd, #0b5ed7); 
+            color: white; 
+            border-radius: 16px 16px 0 0 !important;
+            padding: 1.5rem;
+        }
+        .confidence-badge { font-size: 1.3rem; font-weight: bold; padding: 0.75rem 1.5rem; }
+        .detail-section h6 { color: #495057; font-weight: 600; margin-bottom: 1rem; border-bottom: 2px solid #e9ecef; padding-bottom: 0.5rem; }
+        .detail-list { list-style: none; padding: 0; }
+        .detail-list li { 
+            background: #f8f9fa; 
+            margin-bottom: 0.5rem; 
+            padding: 0.75rem 1rem; 
+            border-radius: 8px; 
+            border-left: 4px solid #0d6efd;
+        }
+        .emergency-alert { 
+            border-radius: 12px; 
+            border: none; 
+            box-shadow: 0 4px 20px rgba(220, 53, 69, 0.2);
+        }
+        .no-results { min-height: 400px; display: flex; align-items: center; }
+        @media (max-width: 768px) { .card { margin-bottom: 1.5rem; } }
+    </style>
+{% endblock %}
+{% block content %}
+    <div class="container py-5">
+        {% if emergency %}
+        <div class="alert alert-danger shadow-lg emergency-alert mb-5">
+            <div class="d-flex align-items-center">
+                <i class="fas fa-exclamation-triangle fs-2 me-3 text-white"></i>
+                <h4 class="alert-heading mb-2 fw-bold">
+                    Emergency Alert!
+                </h4>
+                <p class="mb-0 fs-6 fw-semibold">Critical symptoms detected. Please seek immediate medical attention.</p>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-8 text-center">
+                <h1 class="display-5 fw-bold mb-3">Diagnosis Results</h1>
+                <p class="lead text-muted fs-5">{{ mode }} Analysis Complete</p>
+            </div>
+        </div>
+
+        {% if results %}
+        <div class="row g-4">
+            {% for disease, score in results %}
+            <div class="col-lg-6 col-xl-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h4 class="mb-0 fw-bold text-white">{{ disease }}</h4>
+                            <span class="badge confidence-badge bg-success">{{ score }}%</span>
+                        </div>
+                        <div class="progress mt-3" style="height: 10px;">
+                            <div class="progress-bar bg-light" style="width: {{ score }}%"></div>
+                        </div>
+                    </div>
+                    <div class="card-body p-4">
+                        <details class="detail-section">
+                            <summary class="btn btn-link p-0 m-0 fs-6 fw-semibold w-100 text-start text-decoration-none">
+                                <i class="fas fa-chevron-down me-2"></i>View Complete Details
+                            </summary>
+                            <div class="mt-4 pt-3">
+                                {% set details = disease_details.get(disease) if disease_details else {} %}
+                                
+                                {% if details.description %}
+                                <div class="mb-4">
+                                    <h6>Description</h6>
+                                    <p class="mb-0 lh-lg">{{ details.description }}</p>
+                                </div>
+                                {% endif %}
+                                
+                                {% if details.medications %}
+                                <div class="mb-4">
+                                    <h6>Recommended Medications</h6>
+                                    <ul class="detail-list">
+                                        {% for med in details.medications %}
+                                        <li><i class="fas fa-pills me-2 text-success"></i>{{ med }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                                {% endif %}
+                                
+                                {% if details.diets %}
+                                <div class="mb-4">
+                                    <h6>Diet Recommendations</h6>
+                                    <ul class="detail-list">
+                                        {% for diet in details.diets %}
+                                        <li><i class="fas fa-utensils me-2 text-warning"></i>{{ diet }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                                {% endif %}
+                                
+                                {% if details.advice %}
+                                <div class="mb-4">
+                                    <h6>Professional Advice</h6>
+                                    <ul class="detail-list">
+                                        {% for advice in details.advice %}
+                                        <li><i class="fas fa-lightbulb me-2 text-info"></i>{{ advice }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                                {% endif %}
+                                
+                                {% if details.precautions %}
+                                <div class="mb-0">
+                                    <h6>Precautions ({{ details.precautions|length }})</h6>
+                                    <ul class="detail-list">
+                                        {% for precaution in details.precautions %}
+                                        <li><i class="fas fa-shield-alt me-2 text-danger"></i>{{ precaution }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="row justify-content-center no-results">
+            <div class="col-md-8 text-center">
+                <div class="card border-0 shadow-lg">
+                    <div class="card-body py-5">
+                        <i class="fas fa-search-medical fa-3x text-muted mb-4"></i>
+                        <h2 class="display-5 text-muted mb-4">No Conditions Match</h2>
+                        <p class="lead text-muted mb-5">Try adjusting symptoms, severity, or duration</p>
+                        <a href="/" class="btn btn-primary btn-lg px-5 py-3 rounded-pill shadow-lg">
+                            <i class="fas fa-redo me-2"></i>Refine & Retry
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+{% endblock %}

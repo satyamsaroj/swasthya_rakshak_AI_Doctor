@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Developer - Swasthya Rakshak</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+      color: #ecf0f1;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .logo {
+      width: 50px;
+      height: 50px;
+      color: #ecf0f1;
+      margin-left: 2px;
+    }
+
+    .myimg {
+      width: 50px;
+      height: 50px;
+      border: 2px solid #ecf0f1;
+      border-radius: 25px;
+    }
+
+    .navbar {
+      background: linear-gradient(90deg, #1a252f 0%, #2c3e50 100%) !important;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    .navbar-brand {
+      color: #ecf0f1 !important;
+      font-weight: bold;
+    }
+
+    .nav-link {
+      color: #bdc3c7 !important;
+    }
+
+    .nav-link:hover {
+      color: #ecf0f1 !important;
+    }
+
+    .form-container {
+      background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+      border-radius: 15px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+      border: 1px solid #5dade2;
+    }
+
+    .form-control {
+      background: #2c3e50;
+      border: 1px solid #5dade2;
+      color: #ecf0f1;
+    }
+
+    .form-control::placeholder {
+      color: #bdc3c7;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #3498db 0%, #2980b9 100%);
+      border: none;
+      border-radius: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(90deg, #2980b9 0%, #21618c 100%);
+    }
+
+    .btn-danger {
+      background: linear-gradient(90deg, #e74c3c 0%, #c0392b 100%);
+      border: none;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .btn-danger:hover {
+      background: linear-gradient(90deg, #c0392b 0%, #a93226 100%);
+    }
+
+    .suggestions-dropdown {
+      position: absolute;
+      background: #34495e;
+      border: 1px solid #5dade2;
+      max-height: 200px;
+      overflow-y: auto;
+      width: 100%;
+      z-index: 1000;
+      display: none;
+      color: #ecf0f1;
+    }
+
+    .suggestion-item {
+      padding: 5px;
+      cursor: pointer;
+    }
+
+    .suggestion-item:hover {
+      background: #2c3e50;
+    }
+
+    .result-card {
+      background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+      border: 1px solid #5dade2;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      margin-bottom: 20px;
+      color: #ecf0f1;
+    }
+
+    .card-header {
+      background: linear-gradient(90deg, #1a252f 0%, #2c3e50 100%);
+      color: #ecf0f1;
+      border-bottom: 1px solid #5dade2;
+    }
+
+    .card-body {
+      background: #34495e;
+    }
+
+    h1 {
+      color: #ecf0f1;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .text-center {
+      color: #ecf0f1;
+    }
+
+  </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container-fluid">
+        <div class="logo">
+          <img class="myimg" src="{{ url_for('static', filename='img.png') }}" alt="Logo">
+        </div>
+
+        <a class="navbar-brand" href="/">Swasthya Rakshak</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
+            <li class="nav-item"><a class="nav-link active" href="/developer">Developer</a></li>
+            <li class="nav-item"><a class="nav-link" href="/blog">Blog</a></li>
+          </ul>
+          <form class="d-flex" role="search">
+            <input class="form-control me-2" type="search" placeholder="Search">
+            <button class="btn btn-outline-success" type="submit">Search</button>
+          </form>
+        </div>
+      </div>
+    </nav>
+
+<div class="container my-4 mt-4">
+    <h1 class="text-center mb-4">Meet Our Developers</h1>
+    <div class="row">
+        <!-- Sajal Suman -->
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="card result-card">
+                <div class="card-header">
+                    <h5 class="card-title">Sajal Suman</h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text"><strong>Department:</strong> Backend & ML Model Building</p>
+                    <p class="card-text">
+                        Sajal specializes in backend development and machine learning model building. He handles server-side logic, writes JavaScript code for logic matching with datasets, and creates AI models for disease prediction using algorithms like SVM. His work ensures robust data processing and accurate predictions.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sagar Sharma -->
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="card result-card">
+                <div class="card-header">
+                    <h5 class="card-title">Sagar Sharma</h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text"><strong>Department:</strong> ML Model Building</p>
+                    <p class="card-text">
+                        Sagar focuses on machine learning model development. He works on training models, feature engineering, and optimizing algorithms to improve prediction accuracy. His expertise includes data preprocessing, model evaluation techniques, and implementing advanced ML algorithms for healthcare applications.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sandeep Patel -->
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="card result-card">
+                <div class="card-header">
+                    <h5 class="card-title">Sandeep Patel</h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text"><strong>Department:</strong> Frontend</p>
+                    <p class="card-text">
+                        Sandeep is responsible for frontend development. He designs user interfaces, implements responsive layouts, and ensures a seamless user experience. His work includes HTML, CSS, JavaScript, frameworks like Bootstrap, and creating interactive components for healthcare applications.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Satyam Saroj -->
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="card result-card">
+                <div class="card-header">
+                    <h5 class="card-title">Satyam Saroj</h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text"><strong>Department:</strong> Frontend & Testing</p>
+                    <p class="card-text">
+                        Satyam handles frontend development and comprehensive testing. He creates interactive UI components, implements user-friendly interfaces, and conducts thorough testing including unit tests, integration tests, user acceptance testing, and performance testing to ensure quality, reliability, and optimal user experience.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm" crossorigin="anonymous"></script>
+  </body>
+</html>
